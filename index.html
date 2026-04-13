@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Perforación</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .stat-card h3 { color: #667eea; font-size: 2em; }
+        .bha-selector { padding: 20px 30px; background: white; border-bottom: 1px solid #e0e0e0; }
+        .bha-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .bha-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: #e0e0e0;
+            color: #666;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .bha-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .bha-btn.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .content { padding: 30px; }
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .section-title { font-size: 1.8em; color: #667eea; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #667eea; }
+        .grafica-container { margin-bottom: 30px; background: #f8f9fa; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .grafica-container img { width: 100%; height: auto; border-radius: 8px; }
+        .grafica-title { font-size: 1.2em; font-weight: 600; color: #555; margin-bottom: 15px; text-align: center; }
+        .promedios-table { overflow-x: auto; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; }
+        th { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px; }
+        td { padding: 10px; text-align: center; border-bottom: 1px solid #e0e0e0; }
+        tr:hover { background: #f5f5f5; }
+        .footer { background: #333; color: white; text-align: center; padding: 20px; }
+        @media (max-width: 768px) { .header h1 { font-size: 1.5em; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛢️ Dashboard de Perforación</h1>
+            <p>Análisis completo de parámetros de perforación por BHA</p>
+        </div>
+        <div class="stats">
+            <div class="stat-card"><h3>11</h3><p>BHA's Analizados</p></div>
+            <div class="stat-card"><h3>55</h3><p>Gráficas Generadas</p></div>
+            <div class="stat-card"><h3>6</h3><p>Parámetros Clave</p></div>
+        </div>
+        <div class="bha-selector">
+            <label style="font-weight: 600; color: #667eea;">📊 Seleccionar BHA:</label>
+            <div class="bha-buttons">
+<button class="bha-btn active" onclick="showBHA(0)">BHA 1</button>
+<button class="bha-btn " onclick="showBHA(1)">BHA 3</button>
+<button class="bha-btn " onclick="showBHA(2)">BHA 4</button>
+<button class="bha-btn " onclick="showBHA(3)">BHA 5</button>
+<button class="bha-btn " onclick="showBHA(4)">BHA 7</button>
+<button class="bha-btn " onclick="showBHA(5)">BHA 8</button>
+<button class="bha-btn " onclick="showBHA(6)">BHA 9</button>
+<button class="bha-btn " onclick="showBHA(7)">BHA 10</button>
+<button class="bha-btn " onclick="showBHA(8)">BHA 11</button>
+<button class="bha-btn " onclick="showBHA(9)">BHA 12</button>
+<button class="bha-btn " onclick="showBHA(10)">BHA 16</button>
+
+            </div>
+        </div>
+        <div class="content">
+
+            <div id="bha-0" class="section active">
+                <h2 class="section-title">🔧 Análisis BHA 1</h2>
+                <div class="grafica-container">
+                    <div class="grafica-title">📈 Eficiencia de Perforación</div>
+                    <img src="graficas_bha/BHA_1_1_Eficiencia_Perforacion.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">📊 Power Curve</div>
+                    <img src="graficas_bha/BHA_1_1_Power_Curve.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">⚙️ Optimización Mecánica</div>
+                    <img src="graficas_bha/BHA_1_2_Optimizacion_Mecanica.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">💧 Hidráulica y Limpieza</div>
+                    <img src="graficas_bha/BHA_1_3_Hidraulica_Limpieza.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">⚠️ Control de Pozo</div>
+                    <img src="graficas_bha/BHA_1_4_Control_Pozo.png">
+                </div>
+            </div>
+
+            <div id="bha-1" class="section ">
+                <h2 class="section-title">🔧 Análisis BHA 3</h2>
+                <div class="grafica-container">
+                    <div class="grafica-title">📈 Eficiencia de Perforación</div>
+                    <img src="graficas_bha/BHA_3_1_Eficiencia_Perforacion.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">📊 Power Curve</div>
+                    <img src="graficas_bha/BHA_3_1_Power_Curve.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">⚙️ Optimización Mecánica</div>
+                    <img src="graficas_bha/BHA_3_2_Optimizacion_Mecanica.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">💧 Hidráulica y Limpieza</div>
+                    <img src="graficas_bha/BHA_3_3_Hidraulica_Limpieza.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">⚠️ Control de Pozo</div>
+                    <img src="graficas_bha/BHA_3_4_Control_Pozo.png">
+                </div>
+            </div>
+
+            <div id="bha-2" class="section ">
+                <h2 class="section-title">🔧 Análisis BHA 4</h2>
+                <div class="grafica-container">
+                    <div class="grafica-title">📈 Eficiencia de Perforación</div>
+                    <img src="graficas_bha/BHA_4_1_Eficiencia_Perforacion.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">📊 Power Curve</div>
+                    <img src="graficas_bha/BHA_4_1_Power_Curve.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">⚙️ Optimización Mecánica</div>
+                    <img src="graficas_bha/BHA_4_2_Optimizacion_Mecanica.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">💧 Hidráulica y Limpieza</div>
+                    <img src="graficas_bha/BHA_4_3_Hidraulica_Limpieza.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">⚠️ Control de Pozo</div>
+                    <img src="graficas_bha/BHA_4_4_Control_Pozo.png">
+                </div>
+            </div>
+
+            <div id="bha-3" class="section ">
+                <h2 class="section-title">🔧 Análisis BHA 5</h2>
+                <div class="grafica-container">
+                    <div class="grafica-title">📈 Eficiencia de Perforación</div>
+                    <img src="graficas_bha/BHA_5_1_Eficiencia_Perforacion.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">📊 Power Curve</div>
+                    <img src="graficas_bha/BHA_5_1_Power_Curve.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">⚙️ Optimización Mecánica</div>
+                    <img src="graficas_bha/BHA_5_2_Optimizacion_Mecanica.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">💧 Hidráulica y Limpieza</div>
+                    <img src="graficas_bha/BHA_5_3_Hidraulica_Limpieza.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">⚠️ Control de Pozo</div>
+                    <img src="graficas_bha/BHA_5_4_Control_Pozo.png">
+                </div>
+            </div>
+
+            <div id="bha-4" class="section ">
+                <h2 class="section-title">🔧 Análisis BHA 7</h2>
+                <div class="grafica-container">
+                    <div class="grafica-title">📈 Eficiencia de Perforación</div>
+                    <img src="graficas_bha/BHA_7_1_Eficiencia_Perforacion.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">📊 Power Curve</div>
+                    <img src="graficas_bha/BHA_7_1_Power_Curve.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">⚙️ Optimización Mecánica</div>
+                    <img src="graficas_bha/BHA_7_2_Optimizacion_Mecanica.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">💧 Hidráulica y Limpieza</div>
+                    <img src="graficas_bha/BHA_7_3_Hidraulica_Limpieza.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">⚠️ Control de Pozo</div>
+                    <img src="graficas_bha/BHA_7_4_Control_Pozo.png">
+                </div>
+            </div>
+
+            <div id="bha-5" class="section ">
+                <h2 class="section-title">🔧 Análisis BHA 8</h2>
+                <div class="grafica-container">
+                    <div class="grafica-title">📈 Eficiencia de Perforación</div>
+                    <img src="graficas_bha/BHA_8_1_Eficiencia_Perforacion.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">📊 Power Curve</div>
+                    <img src="graficas_bha/BHA_8_1_Power_Curve.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">⚙️ Optimización Mecánica</div>
+                    <img src="graficas_bha/BHA_8_2_Optimizacion_Mecanica.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">💧 Hidráulica y Limpieza</div>
+                    <img src="graficas_bha/BHA_8_3_Hidraulica_Limpieza.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">⚠️ Control de Pozo</div>
+                    <img src="graficas_bha/BHA_8_4_Control_Pozo.png">
+                </div>
+            </div>
+
+            <div id="bha-6" class="section ">
+                <h2 class="section-title">🔧 Análisis BHA 9</h2>
+                <div class="grafica-container">
+                    <div class="grafica-title">📈 Eficiencia de Perforación</div>
+                    <img src="graficas_bha/BHA_9_1_Eficiencia_Perforacion.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">📊 Power Curve</div>
+                    <img src="graficas_bha/BHA_9_1_Power_Curve.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">⚙️ Optimización Mecánica</div>
+                    <img src="graficas_bha/BHA_9_2_Optimizacion_Mecanica.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">💧 Hidráulica y Limpieza</div>
+                    <img src="graficas_bha/BHA_9_3_Hidraulica_Limpieza.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">⚠️ Control de Pozo</div>
+                    <img src="graficas_bha/BHA_9_4_Control_Pozo.png">
+                </div>
+            </div>
+
+            <div id="bha-7" class="section ">
+                <h2 class="section-title">🔧 Análisis BHA 10</h2>
+                <div class="grafica-container">
+                    <div class="grafica-title">📈 Eficiencia de Perforación</div>
+                    <img src="graficas_bha/BHA_10_1_Eficiencia_Perforacion.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">📊 Power Curve</div>
+                    <img src="graficas_bha/BHA_10_1_Power_Curve.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">⚙️ Optimización Mecánica</div>
+                    <img src="graficas_bha/BHA_10_2_Optimizacion_Mecanica.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">💧 Hidráulica y Limpieza</div>
+                    <img src="graficas_bha/BHA_10_3_Hidraulica_Limpieza.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">⚠️ Control de Pozo</div>
+                    <img src="graficas_bha/BHA_10_4_Control_Pozo.png">
+                </div>
+            </div>
+
+            <div id="bha-8" class="section ">
+                <h2 class="section-title">🔧 Análisis BHA 11</h2>
+                <div class="grafica-container">
+                    <div class="grafica-title">📈 Eficiencia de Perforación</div>
+                    <img src="graficas_bha/BHA_11_1_Eficiencia_Perforacion.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">📊 Power Curve</div>
+                    <img src="graficas_bha/BHA_11_1_Power_Curve.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">⚙️ Optimización Mecánica</div>
+                    <img src="graficas_bha/BHA_11_2_Optimizacion_Mecanica.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">💧 Hidráulica y Limpieza</div>
+                    <img src="graficas_bha/BHA_11_3_Hidraulica_Limpieza.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">⚠️ Control de Pozo</div>
+                    <img src="graficas_bha/BHA_11_4_Control_Pozo.png">
+                </div>
+            </div>
+
+            <div id="bha-9" class="section ">
+                <h2 class="section-title">🔧 Análisis BHA 12</h2>
+                <div class="grafica-container">
+                    <div class="grafica-title">📈 Eficiencia de Perforación</div>
+                    <img src="graficas_bha/BHA_12_1_Eficiencia_Perforacion.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">📊 Power Curve</div>
+                    <img src="graficas_bha/BHA_12_1_Power_Curve.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">⚙️ Optimización Mecánica</div>
+                    <img src="graficas_bha/BHA_12_2_Optimizacion_Mecanica.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">💧 Hidráulica y Limpieza</div>
+                    <img src="graficas_bha/BHA_12_3_Hidraulica_Limpieza.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">⚠️ Control de Pozo</div>
+                    <img src="graficas_bha/BHA_12_4_Control_Pozo.png">
+                </div>
+            </div>
+
+            <div id="bha-10" class="section ">
+                <h2 class="section-title">🔧 Análisis BHA 16</h2>
+                <div class="grafica-container">
+                    <div class="grafica-title">📈 Eficiencia de Perforación</div>
+                    <img src="graficas_bha/BHA_16_1_Eficiencia_Perforacion.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">📊 Power Curve</div>
+                    <img src="graficas_bha/BHA_16_1_Power_Curve.png">
+                </div>
+
+                <div class="grafica-container">
+                    <div class="grafica-title">⚙️ Optimización Mecánica</div>
+                    <img src="graficas_bha/BHA_16_2_Optimizacion_Mecanica.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">💧 Hidráulica y Limpieza</div>
+                    <img src="graficas_bha/BHA_16_3_Hidraulica_Limpieza.png">
+                </div>
+                <div class="grafica-container">
+                    <div class="grafica-title">⚠️ Control de Pozo</div>
+                    <img src="graficas_bha/BHA_16_4_Control_Pozo.png">
+                </div>
+            </div>
+
+            <div id="tabla-promedios" class="section" style="display:none;">
+                <h2 class="section-title">📊 Promedios por BHA</h2>
+                <div class="grafica-container">
+                    <div class="grafica-title">Comparación de Promedios</div>
+                    <img src="graficas_bha/Promedios_por_BHA.png">
+                </div>
+                <div class="promedios-table">
+                    <table class="dataframe table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>ROP_mph</th>
+      <th>WOB_lbs</th>
+      <th>Es_Kpsi</th>
+      <th>TQ_klb-ft</th>
+      <th>TD_rpm</th>
+      <th>FLOW_IN_gpm</th>
+    </tr>
+    <tr>
+      <th>BHA</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>5.46</td>
+      <td>7374.42</td>
+      <td>23.48</td>
+      <td>5.04</td>
+      <td>45.37</td>
+      <td>379.28</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3.00</td>
+      <td>4000.00</td>
+      <td>NaN</td>
+      <td>5.00</td>
+      <td>20.00</td>
+      <td>465.00</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>8.01</td>
+      <td>1612.72</td>
+      <td>4.01</td>
+      <td>1.59</td>
+      <td>34.82</td>
+      <td>735.33</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5.40</td>
+      <td>6424.65</td>
+      <td>15.00</td>
+      <td>3.44</td>
+      <td>32.64</td>
+      <td>770.82</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>1.87</td>
+      <td>9852.33</td>
+      <td>35.99</td>
+      <td>4.63</td>
+      <td>28.39</td>
+      <td>763.56</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>4.37</td>
+      <td>14464.81</td>
+      <td>95.73</td>
+      <td>6.18</td>
+      <td>50.44</td>
+      <td>649.63</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>3.56</td>
+      <td>12595.75</td>
+      <td>97.58</td>
+      <td>6.53</td>
+      <td>51.61</td>
+      <td>619.31</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>3.15</td>
+      <td>9259.34</td>
+      <td>103.65</td>
+      <td>6.31</td>
+      <td>52.46</td>
+      <td>639.23</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>2.35</td>
+      <td>4049.00</td>
+      <td>437.86</td>
+      <td>6.18</td>
+      <td>62.40</td>
+      <td>241.20</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>2.55</td>
+      <td>3838.00</td>
+      <td>373.30</td>
+      <td>6.19</td>
+      <td>63.70</td>
+      <td>199.10</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>2.56</td>
+      <td>3706.00</td>
+      <td>339.73</td>
+      <td>6.09</td>
+      <td>63.90</td>
+      <td>198.00</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>5.36</td>
+      <td>8041.33</td>
+      <td>132.60</td>
+      <td>5.77</td>
+      <td>54.54</td>
+      <td>436.14</td>
+    </tr>
+  </tbody>
+</table>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <p>📅 Reporte generado automáticamente | Dashboard interactivo</p>
+        </div>
+    </div>
+    <script>
+        function showBHA(index) {
+            for (let i = 0; i < 11; i++) {
+                const section = document.getElementById(`bha-${i}`);
+                if (section) section.classList.remove('active');
+            }
+            const tablaPromedios = document.getElementById('tabla-promedios');
+            if (tablaPromedios) tablaPromedios.style.display = 'none';
+            const selectedSection = document.getElementById(`bha-${index}`);
+            if (selectedSection) selectedSection.classList.add('active');
+            const buttons = document.querySelectorAll('.bha-btn');
+            buttons.forEach((btn, i) => {
+                if (i === index) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+        }
+    </script>
+</body>
+</html>
